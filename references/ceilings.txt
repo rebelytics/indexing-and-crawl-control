@@ -1,0 +1,15 @@
+# Line ceilings for the reference files, read by the companion task-observer's
+# scripts/validate-skill-bundle.py (this skill ships no validator of its own).
+# One line per file: <file.md> <ceiling> [<short reason for the raises>] —
+# the reason names what the file contains, never a date, an issue number or where it came from.
+# Over its ceiling, a file with more than 8 load triggers is split by episode;
+# one with 8 or fewer is trimmed, or its ceiling raised with a reason.
+# A ceiling more than 3 lines above its file's count is lowered to the count.
+# The core's ceiling is metadata.core_max_lines in SKILL.md.
+crawl-evidence.md 344
+gsc-page-indexing.md 99 the two-host net read for an indexed-count drop inside a same-language hreflang cluster
+link-audits.md 160
+removal-lists.md 82
+url-discovery-controls.md 118
+robots-and-crawl-control.md 345 link masking carries the no-URL-in-HTML test, form-based masks and their costs
+url-architecture.md 204 the seasonal cluster step: season winner from per-page clicks, snapshots as samples
