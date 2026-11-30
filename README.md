@@ -11,12 +11,12 @@ When a client proposes or questions a robots.txt rule or noindex, unwanted URLs 
 ## What this repo contains
 
 - `SKILL.md` — the de-indexing decision frameworks (noindex vs robots.txt, root cause before suppression, URL retention timelines), the related published skills, and the pointer list for the reference files.
-- `references/robots-and-crawl-control.md` — gated URLs and GSC status propagation, sense-checking a proposed robots.txt rule, auditing a live rule set, a crawler's robots-matching token vs its user agent, the link-masking spectrum, complementary-measures sequencing, cache-driven auto-submission.
+- `references/robots-and-crawl-control.md` — gated URLs and GSC status propagation, sense-checking a proposed robots.txt rule, auditing a live rule set, a crawler's robots-matching token vs its user agent, the link-masking spectrum, de-indexing levers (redirects to noindexed URLs, one noindex channel, nofollow, cookie-less agents), complementary-measures sequencing, cache-driven auto-submission.
 - `references/url-discovery-controls.md` — the discovery-first method: the pipeline and the discovery mechanisms, remove / replace / mask for internal links, the indexable-targets-only rule, the indexed-share ratio.
 - `references/url-architecture.md` — faceted-navigation mechanisms and the canonical-to-parent default, category-vs-filter reversibility, pagination handling behind a granular subcategory structure, enumerating a topic's page set, merging a listicle into a category page.
 - `references/gsc-page-indexing.md` — the Page Indexing report checklist, count trends, sitemap cross-reference, sampling individual URLs, and what URL Inspection's exact-string answer can and cannot establish.
 - `references/removal-lists.md` — string match as candidate not verdict, and deriving a removal list (normalise, collision-check, join to demand data).
-- `references/link-audits.md` — anchor-text evaluation for link removal, turning an internal-link report into assignable work, classifying search-URL backlinks by source evidence.
+- `references/link-audits.md` — anchor-text evaluation for link removal, turning an internal-link report into assignable work, classifying search-URL backlinks by source evidence, tracing odd 404 populations to what generates them.
 - `references/crawl-evidence.md` — blast radius of a characterised mechanism, layer discipline (responder identity, resolution vs response, probe vs crawl, snapshot age, constructed URLs), fetch the instance before describing it, crawl-report triage.
 - `LICENSE` — CC BY 4.0.
 

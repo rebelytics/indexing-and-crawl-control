@@ -1,12 +1,13 @@
 # Robots.txt, crawl control and discovery — reference for `indexing-and-crawl-control`
 
-Load triggers: a client proposes or questions a robots.txt rule; auditing a live robots.txt rule set; a crawler's blocked/allowed report contradicts your reading of robots.txt; gated or login-redirected URLs show up in a Page Indexing report; masking internal links to URLs that should not be crawled or indexed; a recommendation pairs link masking with lifting a robots.txt block; enabling or auditing an automated URL-submission integration (crawler hints, IndexNow, sitemap pings)
+Load triggers: a client proposes or questions a robots.txt rule; auditing a live robots.txt rule set; a crawler's blocked/allowed report contradicts your reading of robots.txt; gated or login-redirected URLs show up in a Page Indexing report; choosing a de-indexing lever for a URL class; masking internal links to URLs that should not be crawled or indexed; a recommendation pairs link masking with lifting a robots.txt block; enabling or auditing an automated URL-submission integration (crawler hints, IndexNow, sitemap pings)
 
 Parent skill: **indexing-and-crawl-control** (core `SKILL.md`; CC BY 4.0 — Eoghan Henn and contributors), which carries the de-indexing framework and the index naming when to load this file.
 
 ## Contents
 
 - Gated URLs, redirect chains, and GSC status propagation
+- De-indexing levers — redirects, the noindex channel, nofollow, cookie-less agents
 - Sense-checking robots.txt proposals
 - Auditing an existing robots.txt rule set
 - Interpreting crawler robots.txt behaviour — HTTP user-agent vs robots-matching token
@@ -56,6 +57,28 @@ URLs and drop them from sitemaps. Both are needed.
 **Expected outcome framing for the client:** URLs migrate from "Blocked
 by robots.txt" to "Excluded by 'noindex' tag" in GSC over a few crawl
 cycles — useful language for the consulting relay.
+
+### De-indexing levers — redirects, the noindex channel, nofollow, cookie-less agents
+
+- **A redirect to a noindexed URL de-indexes the source.** Google treats a URL
+  that redirects to a noindexed URL as noindex, a redirected URL counts as not
+  indexed, and recrawling a 301 is cheap. So an action URL (add to list,
+  compare, sort toggle) can be taken out of the index by a redirect, with no
+  robots.txt block hiding the signal. Action URLs are the narrow exception: other
+  redirect targets stay indexable.
+- **One noindex channel per URL.** Meta robots for HTML responses;
+  `X-Robots-Tag` only where there is no HTML to carry it — redirects, PDFs,
+  images. Never both on one URL.
+- **Internal nofollow is not a crawl or index control.** It is a weak hint that
+  may be ignored, and the URL stays discoverable. Use removal, masking (below),
+  noindex or a redirect instead.
+- **Check behaviour as a cookie-less user agent.** Crawlers such as Googlebot,
+  and an SEO crawler on default settings, store no cookies, and a site can
+  answer them differently from a browser session. Request a URL class with
+  cookies disabled as well as in a browser before describing what it does.
+  Invented example: a library catalogue's "reserve this title" URLs 302 to the
+  loans basket for a browser session but 301 to the title page for a cookie-less
+  agent, so the crawler sees a permanent redirect nobody configured on purpose.
 
 ### Sense-checking robots.txt proposals
 

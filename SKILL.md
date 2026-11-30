@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/indexing-and-crawl-control
-  version: "1.0.0"
-  core_max_lines: "155"
+  version: "1.1.0"
+  core_max_lines: "166"
 ---
 
 # Indexing and Crawl Control
@@ -26,11 +26,13 @@ reference loaded, log an observation.
 - `references/robots-and-crawl-control.md` — gated URLs and GSC status
   propagation, sense-checking a proposed robots.txt rule, auditing a live
   rule set (incl. the sitemap × robots.txt intersection), a crawler's
-  robots-matching token vs its user agent, the link-masking spectrum, the
-  complementary-measures sequencing sentence, cache-driven auto-submission.
-  **Load when a client proposes or questions a robots.txt rule, a crawler's
-  blocked/allowed report contradicts the file, gated URLs surface in a Page
-  Indexing report, internal links are to be masked, or an automated
+  robots-matching token vs its user agent, de-indexing levers (redirect to a
+  noindexed URL, one noindex channel, nofollow, cookie-less behaviour), the
+  link-masking spectrum, the complementary-measures sequencing sentence,
+  cache-driven auto-submission. **Load when a client proposes or questions a
+  robots.txt rule, a crawler's blocked/allowed report contradicts the file,
+  gated URLs surface in a Page Indexing report, a de-indexing lever is chosen
+  for a URL class, internal links are to be masked, or an automated
   URL-submission integration is enabled or audited.**
 - `references/url-discovery-controls.md` — the discovery-first method: the
   pipeline and the discovery mechanisms, remove / replace / mask for internal
@@ -57,7 +59,8 @@ reference loaded, log an observation.
   leaves the building.**
 - `references/link-audits.md` — anchor-text evaluation for link removal,
   turning an internal-link report into assignable work, classifying
-  search-URL backlinks by source evidence. **Load for link cleanup, an
+  search-URL backlinks by source evidence, finding what generates an odd 404
+  population. **Load for link cleanup, an unexplained 404 population, an
   internal-link quality report, or a backlink export dominated by internal
   search URLs.**
 - `references/crawl-evidence.md` — blast radius of a characterised
@@ -95,8 +98,10 @@ Use robots.txt disallow only when the goal is to manage crawl budget (large
 faceted navigation, infinite parameter spaces), not to control index presence.
 **Edge case:** If a page is already disallowed in robots.txt, Google can't see
 a noindex tag on it. The sequence matters: remove the robots.txt disallow first,
-let Google crawl and find the noindex, then optionally re-add the disallow after
-the page has dropped from the index.
+let Google crawl and find the noindex. Do not re-block once the URLs have
+dropped out: the goal of a cleanup is a site that no longer generates them, not
+a robots.txt block over the symptom; re-add a disallow only where crawl budget,
+not index presence, is the reason for it.
 
 ### Root cause before suppression
 
@@ -124,8 +129,14 @@ When clients ask "how long until Google drops this URL?":
   frequency; resubmitting via URL Inspection can speed discovery of the noindex.
 - Pages disallowed in robots.txt: unpredictable. Google may retain them
   indefinitely based on external signals.
-- Removed pages (404/410): 410 signals permanent removal and is generally
-  processed faster than 404; both end in removal, in weeks to months.
+- Removed pages: choose the status per URL. 301 only to a genuinely similar
+  replacement — do not overuse redirects, and never send everything to the home
+  page. Otherwise 410 for deliberate removal (expired listings, deleted items),
+  which signals permanence and is generally processed faster than 404; 404 is
+  acceptable when resources are short. Both end in removal, in weeks to months.
+- Known 404s are recrawled indefinitely: normal, harmless, and no reason to act;
+  only a redirect stops them being reported. A Search Console referring-page
+  ("linked from") value is where Google discovered the URL, not a current link.
 
 Set client expectations: de-indexing is not instant. Provide a realistic
 timeline (1–3 months for most changes to fully propagate) rather than

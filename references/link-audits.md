@@ -1,12 +1,13 @@
 # Link audits — removal, internal-link reports, search-URL backlinks — reference for `indexing-and-crawl-control`
 
-Load triggers: cleaning up broken or orphaned links; turning an internal-link quality report into tickets; a backlink export dominated by internal search URLs
+Load triggers: cleaning up broken or orphaned links; an unexplained 404 population; turning an internal-link quality report into tickets; a backlink export dominated by internal search URLs
 
 Parent skill: **indexing-and-crawl-control** (core `SKILL.md`; CC BY 4.0 — Eoghan Henn and contributors), which carries the de-indexing framework and the index naming when to load this file.
 
 ## Contents
 
 - Anchor text evaluation for link removal
+- Odd 404 populations — find what generates them
 - Turning an internal-link report into assignable work
 - Backlinks to internal search URLs — classify by source evidence, not target pattern
 
@@ -40,6 +41,23 @@ removing the link breaks the page. This applies to migration audits,
 link cleanup tickets, and any agent-generated fix instructions. Agents
 (and junior SEOs) default to "unlink everything" — this framework prevents
 creating worse UX while fixing technical issues.
+
+### Odd 404 populations — find what generates them
+
+Before cleaning up a large or strange population of 404s or server errors, look
+for the generator; these patterns produce populations no single broken link
+explains:
+
+- **Malformed relative hrefs.** A link written without its scheme
+  (`href="www.social.example/brand"`) or as a bare handle (`href="@brand"`)
+  resolves relative to every page that carries it, so each page spawns its own
+  404 URL — a spiral that grows with the site. Fix the href in the template.
+- **Missing URLs answering 500.** A server that answers 500 instead of 404 for
+  a missing URL turns dead links into server errors; request a made-up path
+  before reading a 5xx count as an outage.
+- **robots.txt answering 5xx.** A robots.txt that answers with a server error
+  stops Google crawling the site; check its status first when crawling drops
+  alongside an error spike.
 
 ### Turning an internal-link report into assignable work
 
