@@ -1,11 +1,11 @@
 ---
 name: indexing-and-crawl-control
-description: "Decides and evidences what search engines may crawl and index on a site — noindex vs robots.txt disallow, root cause before suppression, URL-retention timelines, robots.txt proposals and rule-set audits, crawler matching tokens, URL discovery controls and link masking, Search Console Page Indexing reports and URL Inspection, de-indexing and removal lists (noindex, 404, 410), faceted navigation, pagination and consolidation, internal-link and backlink cleanup, and the evidence discipline for crawl- and probe-based findings. Load when a client proposes or questions a robots.txt rule or noindex, unwanted URLs are in the index, a large not-indexed count is to be reduced, someone asks how long until Google drops a URL, a Page Indexing report or URL Inspection result is read, a removal list is built, filter or pagination URLs need a decision, or a crawl or probe finding is about to be reported. Not for verifying a reported fix (redirect-verification) or hreflang (hreflang-international-seo-audit)."
+description: "Decides and evidences what search engines may crawl and index — noindex vs disallow, root cause before suppression, robots.txt proposals and audits, crawler tokens, URL discovery controls and link masking, Search Console Page Indexing and URL Inspection, de-indexing levers, removal lists, 404 vs 410 vs 301 for removed pages, faceted navigation, pagination, consolidation, and internal-link and backlink cleanup. Load when a robots.txt rule or noindex is proposed or questioned, unwanted URLs are indexed, a not-indexed count is to be cut, someone asks when Google drops a URL, a Page Indexing or URL Inspection result is read, a removal list is built, a removed page needs a status code, filter or pagination URLs need a decision, or a crawl or probe finding is to be reported. Not for verifying a reported fix (redirect-verification) or hreflang (hreflang-international-seo-audit)."
 license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/indexing-and-crawl-control
-  version: "1.1.0"
+  version: "1.1.1"
   core_max_lines: "166"
 ---
 

@@ -6,7 +6,7 @@ Part of the [Open Skill Library](https://github.com/rebelytics/one-skill-to-rule
 
 ## When it triggers
 
-When a client proposes or questions a robots.txt rule or noindex, unwanted URLs are in the index, a large not-indexed count is to be reduced, someone asks how long until Google drops a URL, a Page Indexing report or URL Inspection result is read, a removal list is built, filter or pagination URLs need a decision, or a crawl or probe finding is about to be reported.
+When a robots.txt rule or noindex is proposed or questioned, unwanted URLs are indexed, a not-indexed count is to be cut, someone asks when Google drops a URL, a Page Indexing or URL Inspection result is read, a removal list is built, a removed page needs a status code, filter or pagination URLs need a decision, or a crawl or probe finding is to be reported.
 
 ## What this repo contains
 
@@ -18,6 +18,7 @@ When a client proposes or questions a robots.txt rule or noindex, unwanted URLs 
 - `references/removal-lists.md` — string match as candidate not verdict, and deriving a removal list (normalise, collision-check, join to demand data).
 - `references/link-audits.md` — anchor-text evaluation for link removal, turning an internal-link report into assignable work, classifying search-URL backlinks by source evidence, tracing odd 404 populations to what generates them.
 - `references/crawl-evidence.md` — blast radius of a characterised mechanism, layer discipline (responder identity, resolution vs response, probe vs crawl, snapshot age, constructed URLs), fetch the instance before describing it, crawl-report triage.
+- `references/ceilings.txt` — line ceilings for the reference files, read by the skill validator.
 - `LICENSE` — CC BY 4.0.
 
 ## Install
