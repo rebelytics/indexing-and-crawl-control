@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/indexing-and-crawl-control
-  version: "1.1.1"
+  version: "1.1.2"
   core_max_lines: "166"
 ---
 
@@ -21,7 +21,7 @@ or probe finding needs before it leaves the analysis.
 The core carries the de-indexing framework; episodes live in `references/`. These
 loads are mandatory: when an episode fires, load the file before proceeding — never
 improvise it from this core. If you notice an episode was handled without its
-reference loaded, log an observation.
+reference loaded, log an observation. Each reference file's line ceiling: `references/ceilings.txt`.
 
 - `references/robots-and-crawl-control.md` — gated URLs and GSC status
   propagation, sense-checking a proposed robots.txt rule, auditing a live
