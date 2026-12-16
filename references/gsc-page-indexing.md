@@ -36,6 +36,13 @@ reasons and what they mean:
 - **Duplicate without user-selected canonical:** Google found duplicates and
   chose its own canonical. Compare Google's choice with the intended canonical —
   mismatches indicate canonicalisation problems.
+- **Duplicate, Google chose different canonical than user:** inspect a sample
+  from this reason's drilldown (its first rows give URLs and last-crawl dates)
+  and record the Google-selected canonical of each, host included. A selected
+  URL on another host is the cheapest direct evidence that Google clusters the
+  two hosts as duplicates; read the net traffic effect as in section 2. The
+  canonicals show only once the inspection's indexing panel is expanded, so an
+  empty read of a collapsed panel is not an absent canonical.
 - **Blocked by robots.txt:** Cross-reference with the de-indexing framework in the core `SKILL.md` and `references/robots-and-crawl-control.md` ("Gated URLs, redirect chains, and GSC status propagation"). Are
   these pages intentionally blocked, or is the robots.txt overly broad? Note
   the propagation pattern — gated URLs redirecting into a robots.txt-blocked

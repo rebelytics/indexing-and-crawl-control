@@ -7,7 +7,7 @@
 # A ceiling more than 3 lines above its file's count is lowered to the count.
 # The core's ceiling is metadata.core_max_lines in SKILL.md.
 crawl-evidence.md 344
-gsc-page-indexing.md 99 the two-host net read for an indexed-count drop inside a same-language hreflang cluster
+gsc-page-indexing.md 105 the chose-different-canonical bucket sampled for the Google-selected host; the two-host net read for an indexed-count drop inside a same-language hreflang cluster
 link-audits.md 178 the generators of odd 404 populations
 removal-lists.md 82
 url-discovery-controls.md 118
