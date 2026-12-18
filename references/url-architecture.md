@@ -1,6 +1,6 @@
 # URL architecture — facets, pagination and consolidation — reference for `indexing-and-crawl-control`
 
-Load triggers: filter or faceted URL indexability; a category-vs-filter decision; canonicalising or removing paginated views; a listicle competing with a category page for one head term; reviewing a client's set of landing pages for one topic, or a cannibalisation claim between named URLs
+Load triggers: filter or faceted URL indexability; a category-vs-filter decision; canonicalising or removing paginated views; a listicle competing with a category page for one head term; reviewing a client's set of landing pages for one topic, or a cannibalisation claim between named URLs; pages generated one per entity from a dataset (authors, experts, venues) and which of them to index
 
 Parent skill: **indexing-and-crawl-control** (core `SKILL.md`; CC BY 4.0 — Eoghan Henn and contributors), which carries the de-indexing framework and the index naming when to load this file.
 
@@ -9,6 +9,7 @@ Parent skill: **indexing-and-crawl-control** (core `SKILL.md`; CC BY 4.0 — Eog
 - Faceted navigation indexability
   - Reversibility — category vs filter is not a one-shot decision
 - Pagination handling is only safe behind a granular subcategory structure
+- Pages generated one per entity — index from an occurrence floor
 - Reviewing a topic's page set — enumerate before analysing the named pages
 - Consolidation: merging a "top-10" listicle into a category page
 
@@ -138,6 +139,35 @@ evaluated for its second-order effect on discovery and the internal-link graph.
 The safe order is "guarantee reachability, then prune" — never prune first.
 Architecture is the durable fix; canonical/noindex directives are downstream
 levers.
+
+### Pages generated one per entity — index from an occurrence floor
+
+A template that emits one page per entity in a dataset of third-party data
+(one per author, expert, venue, any "one page per X") makes pages that exist
+because a row exists. Such a page earns indexing through independent
+occurrences of the entity, not through existence:
+
+1. **Index only above a floor.** The default is two or more independent
+   occurrences (appearances, publications, listings; past and announced count
+   together); demand for the entity's name is an alternative trigger. State
+   the floor in the advice. It is this page type's counterpart of the
+   subcategory product floor above: count occurrences, not listed items.
+2. **Below the floor, keep the entity out of the index.** Either no standalone
+   page (the entity appears only on its parent pages), or a page with noindex,
+   left out of the XML sitemap and not linked crawlably from indexable pages.
+3. **Evaluate the floor from the data, never by hand.** The template reads the
+   occurrence count, so a page becomes indexable and enters the sitemap when
+   its qualifying occurrence arrives.
+4. **Size the section against the site before launch.** Compare the pages the
+   generator would make indexable with the site's existing indexable pages,
+   and say so in the advice: when the generated set rivals the existing site,
+   the floor decides the site's quality profile more than any single page does.
+5. **After launch, read the indexed share.** Check what share of the section's
+   URLs Search Console's Page Indexing report counts as indexed.
+
+For example, a recipe site that generates one page per contributing chef keeps
+a chef with one recipe on that recipe page only; the chef's second recipe makes
+the chef page indexable and adds it to the sitemap without anyone touching it.
 
 ### Reviewing a topic's page set — enumerate before analysing the named pages
 

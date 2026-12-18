@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/indexing-and-crawl-control
-  version: "1.2.0"
+  version: "1.3.0"
   core_max_lines: "166"
 ---
 
@@ -43,10 +43,10 @@ reference loaded, log an observation. Each reference file's line ceiling: `refer
   point at non-indexable URLs.**
 - `references/url-architecture.md` — faceted-navigation mechanisms and the
   canonical-to-parent default, category-vs-filter reversibility, pagination
-  handling behind a granular subcategory structure, enumerating a topic's
-  page set, merging a listicle into a category page. **Load when the question
-  is filter-URL indexability, a category-vs-filter call, pagination handling,
-  a topic's set of landing pages, or a cannibalisation claim between URLs.**
+  handling behind a granular subcategory structure, the occurrence floor for pages generated
+  one per entity, enumerating a topic's page set, merging a listicle into a category page.
+  **Load when the question is filter-URL indexability, a category-vs-filter call, pagination
+  handling, which per-entity pages from a dataset to index, a topic's set of landing pages, or a cannibalisation claim.**
 - `references/gsc-page-indexing.md` — the Page Indexing report checklist:
   the "why pages aren't indexed" breakdown, count trends, sitemap
   cross-reference, sampling individual URLs, and what URL Inspection's

@@ -13,4 +13,4 @@ removal-lists.md 82
 url-discovery-controls.md 118
 robots-and-crawl-control.md 368 link masking carries the no-URL-in-HTML test, form-based masks and their costs; the de-indexing levers
 # core 166: the removed-page status decision, the do-not-re-block rule and the new pointer triggers
-url-architecture.md 204 the seasonal cluster step: season winner from per-page clicks, snapshots as samples
+url-architecture.md 234 the seasonal cluster step: season winner from per-page clicks, snapshots as samples; the occurrence floor for pages generated one per entity from a dataset
